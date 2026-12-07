@@ -481,6 +481,189 @@ nav {
 
 </div>
 
+<style>
+  .proof-section {
+    --proof-bg: transparent;
+    --proof-text: #1f1f1f;
+    --proof-muted: #8a8a85;
+    --proof-line: #dcdad4;
+    --proof-card: #ffffff;
+    --proof-serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+    --proof-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    background: var(--proof-bg);
+    color: var(--proof-text);
+    font-family: var(--proof-sans);
+    padding: 96px 0;
+  }
+
+  .proof-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .proof-label {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--proof-muted);
+    margin: 0 0 20px;
+  }
+
+  /* ---------- Worked with (logos) ---------- */
+  .proof-clients {
+    list-style: none;
+    margin: 0 0 80px;
+    padding: 0 0 48px;
+    border-bottom: 1px solid var(--proof-line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px 64px;
+  }
+
+  .proof-clients li {
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .proof-clients img {
+    display: block;
+    height: 36px;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+  }
+
+  .proof-clients img:hover { opacity: 1; }
+
+  .proof-clients .logo-salesforce { height: 34px; }
+  .proof-clients .logo-catercow   { height: 40px; }
+  .proof-clients .logo-opensky    { height: 40px; }
+  .proof-clients .logo-macys      { height: 30px; }
+  .proof-clients .logo-sparks     { height: 34px; }
+
+  /* ---------- Recommendations ---------- */
+  .proof-quotes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .proof-quote {
+    margin: 0;
+    padding: 36px 32px;
+    background: var(--proof-card);
+    border: 1px solid var(--proof-line);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .proof-quote blockquote {
+    margin: 0;
+    font-family: var(--proof-serif);
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 1.5;
+  }
+
+  .proof-quote blockquote p { margin: 0; }
+
+  .proof-person {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .proof-person strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  .proof-person span {
+    display: block;
+    color: var(--proof-muted);
+  }
+
+  .proof-linkedin {
+    display: inline-block;
+    margin-top: 40px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--proof-text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--proof-text);
+    padding-bottom: 4px;
+  }
+
+  .proof-linkedin:hover { opacity: 0.6; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 760px) {
+    .proof-section { padding: 64px 0; }
+    .proof-clients { margin-bottom: 56px; gap: 24px 36px; }
+    .proof-clients img { height: 28px; }
+    .proof-clients .logo-catercow,
+    .proof-clients .logo-opensky { height: 32px; }
+    .proof-clients .logo-macys { height: 24px; }
+    .proof-clients .logo-sparks { height: 28px; }
+    .proof-quotes { grid-template-columns: 1fr; gap: 20px; }
+    .proof-quote { padding: 28px 24px; }
+  }
+</style>
+
+<section class="proof-section" id="proof" aria-labelledby="proof-worked-with">
+  <div class="proof-inner">
+
+    <!-- WORKED WITH -->
+    <h2 class="proof-label" id="proof-worked-with">Worked with</h2>
+    <ul class="proof-clients">
+      <li><img class="logo-salesforce" src="salesforce-logo.svg" alt="Salesforce"></li>
+      <li><img class="logo-macys"      src="macys-logo.png"      alt="Macy&rsquo;s"></li>
+      <li><img class="logo-opensky"    src="OpenSky-logo.png"    alt="OpenSky"></li>
+      <li><img class="logo-catercow"   src="catercow-logo.svg"   alt="CaterCow"></li>
+      <li><img class="logo-sparks"     src="Sparks_Logo_Color.png"     alt="Sparks"></li>
+    </ul>
+
+    <!-- RECOMMENDATIONS -->
+    <h2 class="proof-label">Kind words</h2>
+    <div class="proof-quotes">
+
+      <figure class="proof-quote">
+        <blockquote>
+          <p>&ldquo;PLACEHOLDER: paste the exact words from the first LinkedIn recommendation here.&rdquo;</p>
+        </blockquote>
+        <figcaption class="proof-person">
+          <strong>PLACEHOLDER: Full Name</strong>
+          <span>PLACEHOLDER: Job Title, Company</span>
+        </figcaption>
+      </figure>
+
+      <figure class="proof-quote">
+        <blockquote>
+          <p>&ldquo;PLACEHOLDER: paste the exact words from the second LinkedIn recommendation here.&rdquo;</p>
+        </blockquote>
+        <figcaption class="proof-person">
+          <strong>PLACEHOLDER: Full Name</strong>
+          <span>PLACEHOLDER: Job Title, Company</span>
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <a class="proof-linkedin" href="https://www.linkedin.com/in/suzannemwright/details/recommendations/" target="_blank" rel="noopener">
+      Read more on LinkedIn
+    </a>
+
+  </div>
+</section>
+
 <!-- Contact Section -->
 <section id="contact">
   <div class="contact-grid">
