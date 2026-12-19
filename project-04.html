@@ -18,139 +18,18 @@
       --serif: 'DM Serif Display', serif;
       --sans: 'DM Sans', sans-serif;
     }
-    <style>
-  .pd {
-    --pd-text: #1f1f1f;
-    --pd-muted: #8a8a85;
-    --pd-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --pd-label-width: 240px;   /* set this to your existing left column width */
-
-    font-family: var(--pd-sans);
-    color: var(--pd-text);
-  }
-
-  .pd-row {
-    display: grid;
-    grid-template-columns: minmax(140px, var(--pd-label-width)) minmax(0, 1fr);
-    gap: 16px 48px;
-    padding: 0 0 48px;     /* white space replaces the divider lines */
-  }
-
-  .pd-row:last-child { padding-bottom: 0; }
-
-  .pd-label {
-    margin: 0;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--pd-muted);
-  }
-
-  .pd-body {
-    font-size: 16px;
-    line-height: 1.7;
-  }
-
-  .pd-body p { margin: 0 0 1em; }
-  .pd-body p:last-child { margin-bottom: 0; }
-
-  .pd-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .pd-list li {
-    padding: 0 0 10px;
-  }
-
-  .pd-list li:last-child { padding-bottom: 0; }
-
-  /* Mobile: label sits above its content */
-  @media (max-width: 760px) {
-    .pd-row { grid-template-columns: 1fr; gap: 10px; padding-bottom: 36px; }
-  }
-    html { scroll-behavior: smooth; }
-    body { background: var(--white); color: var(--black); font-family: var(--sans); font-weight: 300; overflow-x: hidden; }
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 2rem 3rem; background: var(--white); border-bottom: 1px solid var(--light-gray); }
-    .nav-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--black); text-decoration: none; }
-    .nav-back { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--black); text-decoration: none; display: flex; align-items: center; gap: 0.6rem; font-weight: 400; }
-    .nav-back-arrow { width: 28px; height: 1px; background: var(--black); position: relative; transition: width .3s; }
-    .nav-back-arrow::before { content: ''; position: absolute; left: 0; top: -3px; width: 6px; height: 6px; border-left: 1px solid var(--black); border-top: 1px solid var(--black); transform: rotate(-45deg); }
-    .nav-back:hover .nav-back-arrow { width: 42px; }
-    .project-header { padding: 7rem 3rem 2.5rem; border-bottom: 1px solid var(--light-gray); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4rem; }
-    .project-tag { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 1rem; display: block; opacity: 0; animation: fadeUp .7s ease forwards .2s; }
-    .project-title { font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 4rem); line-height: 1; letter-spacing: -0.03em; opacity: 0; animation: fadeUp .9s ease forwards .4s; }
-    .project-title em { font-style: italic; color: var(--gray); }
-    .project-meta-row { display: flex; gap: 2.5rem; align-items: flex-end; opacity: 0; animation: fadeUp .9s ease forwards .6s; padding-bottom: 0.2rem; }
-    .project-meta-item { display: flex; flex-direction: column; gap: 0.25rem; }
-    .project-meta-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); }
-    .project-meta-value { font-size: 0.85rem; font-family: var(--serif); }
-    .project-body { max-width: 1200px; margin: 0 auto; padding: 5rem 3rem 0; }
-    .desc-section { display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; margin-bottom: 5rem; }
-    .desc-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); padding-top: 0.4rem; }
-    .desc-text p { font-size: 1rem; line-height: 1.8; color: #555; margin-bottom: 1.25rem; }
-    .desc-text p:last-child { margin-bottom: 0; }
-    .gallery-header { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--light-gray); padding-top: 2rem; margin-bottom: 2rem; }
-    .gallery-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); }
-    .gallery-count { font-family: var(--serif); font-style: italic; font-size: 0.9rem; color: var(--light-gray); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
-    .gallery-item { overflow: hidden; background: var(--light-gray); position: relative; aspect-ratio: 1; cursor: zoom-in; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease, opacity .4s; opacity: 0.92; }
-    .gallery-item:hover img { transform: scale(1.05); opacity: 1; }
-    .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 0.75rem 1rem; background: linear-gradient(to top, rgba(0,0,0,0.5), transparent); color: rgba(255,255,255,0.85); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; transition: opacity .3s; }
-    .gallery-item:hover .gallery-caption { opacity: 1; }
-
-    /* Dot indicator on thumbnails that have sub-slides */
-    .gallery-item .slide-hint { position: absolute; top: 0.6rem; right: 0.7rem; display: flex; gap: 3px; opacity: 0; transition: opacity .3s; pointer-events: none; }
-    .gallery-item:hover .slide-hint { opacity: 1; }
-    .slide-hint span { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.85); display: block; }
-
-    /* Lightbox */
-    .lightbox { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.94); align-items: center; justify-content: center; padding: 3rem; flex-direction: column; gap: 1.25rem; }
-    .lightbox.open { display: flex; }
-    .lightbox-img-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
-    .lightbox-img-wrap img { max-width: 88vw; max-height: 78vh; object-fit: contain; display: block; transition: opacity .2s ease; }
-    .lightbox-close { position: fixed; top: 1.75rem; right: 2.5rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.45); cursor: pointer; background: none; border: none; font-family: var(--sans); transition: color .2s; z-index: 10; }
-    .lightbox-close:hover { color: #fff; }
-    .lightbox-caption { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.35); white-space: nowrap; }
-
-    /* Sub-slide arrows — only visible when there are sub-slides */
-    .lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); background: none; border: none; color: rgba(255,255,255,0.35); font-size: 1.4rem; cursor: pointer; padding: 1.5rem; transition: color .2s; line-height: 1; }
-    .lightbox-nav:hover { color: #fff; }
-    .lightbox-nav.hidden { display: none; }
-    .lightbox-prev { left: 1rem; }
-    .lightbox-next { right: 1rem; }
-
-    /* Dot indicators inside lightbox */
-    .lightbox-dots { display: flex; gap: 7px; align-items: center; min-height: 10px; }
-    .lightbox-dots .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.25); transition: background .2s, transform .2s; cursor: pointer; }
-    .lightbox-dots .dot.active { background: #fff; transform: scale(1.2); }
-
-    .project-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--light-gray); margin-top: 6rem; }
-    .proj-nav-item { background: var(--white); padding: 3rem; text-decoration: none; color: var(--black); display: flex; flex-direction: column; gap: 0.75rem; transition: background .3s; }
-    .proj-nav-item:hover { background: var(--black); color: var(--white); }
-    .proj-nav-item.next { align-items: flex-end; text-align: right; }
-    .proj-nav-dir { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); transition: color .3s; }
-    .proj-nav-item:hover .proj-nav-dir { color: rgba(255,255,255,0.4); }
-    .proj-nav-title { font-family: var(--serif); font-size: 1.6rem; letter-spacing: -0.02em; line-height: 1.1; }
-    footer { padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); border-top: 1px solid var(--light-gray); }
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
-    @media (max-width: 768px) {
-      nav { padding: 1.25rem 1.5rem; }
-      .project-header { grid-template-columns: 1fr; padding: 7rem 1.5rem 2rem; gap: 1.5rem; }
-      .project-body { padding: 3rem 1.5rem 0; }
-      .desc-section { grid-template-columns: 1fr; gap: 1.5rem; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-      .project-nav { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 0.4rem; text-align: center; padding: 1.5rem; }
-    }
-    .pd .pd-row {
-  display: grid !important;
-  grid-template-columns: minmax(140px, 240px) minmax(0, 1fr) !important;
+/* Project details: label left, content right (matches .desc-section) */
+.pd { margin-bottom: 5rem; }
+.pd-row { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem 6rem; padding-bottom: 3rem; }
+.pd-row:last-child { padding-bottom: 0; }
+.pd-label { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); padding-top: 0.4rem; }
+.pd-body p { font-size: 1rem; line-height: 1.8; color: #555; margin-bottom: 1.25rem; }
+.pd-body p:last-child { margin-bottom: 0; }
+.pd-list { list-style: none; }
+.pd-list li { font-size: 1rem; line-height: 1.8; color: #555; padding-bottom: 0.6rem; }
+.pd-list li:last-child { padding-bottom: 0; }
+@media (max-width: 768px) {
+  .pd-row { grid-template-columns: 1fr; gap: 0.75rem; padding-bottom: 2.25rem; }
 }
   </style>
 </head>
@@ -233,8 +112,6 @@
 
 </section>
     
-  </div>
-
 <div class="gallery-section">
       <div class="gallery-header reveal">
         <span class="gallery-label">Project Gallery</span>
