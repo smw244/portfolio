@@ -18,6 +18,59 @@
       --serif: 'DM Serif Display', serif;
       --sans: 'DM Sans', sans-serif;
     }
+    <style>
+  .pd {
+    --pd-text: #1f1f1f;
+    --pd-muted: #8a8a85;
+    --pd-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --pd-label-width: 240px;   /* set this to your existing left column width */
+
+    font-family: var(--pd-sans);
+    color: var(--pd-text);
+  }
+
+  .pd-row {
+    display: grid;
+    grid-template-columns: minmax(140px, var(--pd-label-width)) minmax(0, 1fr);
+    gap: 16px 48px;
+    padding: 0 0 48px;     /* white space replaces the divider lines */
+  }
+
+  .pd-row:last-child { padding-bottom: 0; }
+
+  .pd-label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--pd-muted);
+  }
+
+  .pd-body {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .pd-body p { margin: 0 0 1em; }
+  .pd-body p:last-child { margin-bottom: 0; }
+
+  .pd-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .pd-list li {
+    padding: 0 0 10px;
+  }
+
+  .pd-list li:last-child { padding-bottom: 0; }
+
+  /* Mobile: label sits above its content */
+  @media (max-width: 760px) {
+    .pd-row { grid-template-columns: 1fr; gap: 10px; padding-bottom: 36px; }
+  }
     html { scroll-behavior: smooth; }
     body { background: var(--white); color: var(--black); font-family: var(--sans); font-weight: 300; overflow-x: hidden; }
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 2rem 3rem; background: var(--white); border-bottom: 1px solid var(--light-gray); }
@@ -123,88 +176,57 @@
     </div>
   </div>
 
-  <div class="project-body">
-  <div class="desc-section reveal">
-    <div class="desc-label">Overview</div>
-    <div class="desc-text">
+ <section class="pd" aria-label="Project details">
+
+  <div class="pd-row">
+    <h2 class="pd-label">Overview</h2>
+    <div class="pd-body">
       <p>As Art Director at OpenSky, I led design direction across marketing campaigns, promotional assets, and product UI. I established brand aesthetics and visual guidelines that carried consistently across every touchpoint, from the shopping experience itself to the campaigns that drove people to it.</p>
       <p>I directed a brand refresh initiative end-to-end, translating a more playful, engaging visual language into measurable gains in sales and customer engagement. I managed cross-functional teams spanning design, copywriting, and photography to keep every asset on-brand, while streamlining workflows and communication processes to improve project delivery efficiency by 30%.</p>
       <p>I conducted ongoing trend and audience analysis to inform creative direction throughout, ensuring campaigns stayed aligned with what resonated, and that online shopping felt less transactional, more fun.</p>
     </div>
   </div>
 
-<div class="gallery-section">
-      <div class="gallery-header reveal">
-        <span class="gallery-label">Project Gallery</span>
-        <span class="gallery-count">05 items</span>
-      </div>
-      <div class="gallery-grid reveal">
-
-<!-- Sub-slideshow: 2 slides -->
-        <div class="gallery-item"
-          data-thumb="os-brand-thumb.png"
-          data-slides='[
-            "os-brand-thumb.png",
-            "os-brand.png"
-          ]'>
-          <img src="os-brand-thumb.png" style="object-position: top;" alt="" />
-          <div class="slide-hint"><span></span><span></span></div>
-          <div class="gallery-caption">UI Brand Guidelines</div>
-        </div>
-
-
- <!-- Sub-slideshow: 3 slides -->
-        <div class="gallery-item"
-          data-thumb="os-ads.png"
-          data-slides='[
-            "os-ads.png",
-            "os-social-scrns.png",
-            "yahoo-login-takeover.jpg"
-          ]'>
-          <img src="os-ads.png" style="object-position: top left;" alt="" />
-          <div class="slide-hint"><span></span><span></span></div>
-          <div class="gallery-caption">Social & Ad Marketing</div>
-        </div>
-      
-
-        <!-- Single image -->
-        <div class="gallery-item"
-          data-thumb="os-app-scrns.jpg">
-          <img src="os-app-scrns.jpg" style="object-position: top;" alt="" />
-          <div class="gallery-caption">App Design</div>
-        </div>
-
-
-
-        <!-- Sub-slideshow: 3 slides -->
-        <div class="gallery-item"
-          data-thumb="os-marketing-email-2.gif"
-          data-slides='[
-            "os-marketing-email-2.gif",
-            "os-rebrand_anouncement-email.jpg",
-            "os-email-welcome.jpg"
-          ]'>
-          <img src="os-marketing-email-2.gif" style="object-position: top;" alt="" />
-          <div class="slide-hint"><span></span><span></span></div>
-          <div class="gallery-caption">Email Marketing Design</div>
-        </div>
-
-        <!-- Sub-slideshow: 2 slides -->
-        <div class="gallery-item"
-          data-thumb="os-hmpg-desktop.png"
-          data-slides='[
-            "os-hmpg-desktop.png",
-            "os-hmpg-screens.png"
-          ]'>
-          <img src="os-hmpg-desktop.png" style="object-position: top;" alt="" />
-          <div class="slide-hint"><span></span><span></span></div>
-          <div class="gallery-caption">Web Experience Design</div>
-        </div>
-
-
-      </div>
+  <div class="pd-row">
+    <h2 class="pd-label">Role &amp; Team</h2>
+    <div class="pd-body">
+      <p>Art Director. Led a cross-functional creative team across design, copywriting, and photography, and mentored junior designers.</p>
     </div>
   </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Company</h2>
+    <div class="pd-body">
+      <p>OpenSky, including its marketplace brands Dot &amp; Bo, Storenvy, and Gemafina.</p>
+    </div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Year</h2>
+    <div class="pd-body">
+      <p>2016 to 2019</p>
+    </div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Tools</h2>
+    <div class="pd-body">
+      <p>Adobe Creative Suite</p>
+    </div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Results</h2>
+    <div class="pd-body">
+      <ul class="pd-list">
+        <li>30% improvement in project delivery efficiency through streamlined workflows and communication.</li>
+        <li>UI visual rebrand credited with improving average order value and overall sales.</li>
+        <li>Brand refresh carried across 4 marketplace brands.</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
 
 
   <div class="project-nav reveal">
