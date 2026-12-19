@@ -56,7 +56,7 @@
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
     .gallery-item { overflow: hidden; background: var(--light-gray); position: relative; aspect-ratio: 1; cursor: zoom-in; }
     /* If the last image would sit alone in its row, let it span both columns */
-    .gallery-item:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+    .gallery-item:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease, opacity .4s; opacity: 0.92; }
     .gallery-item:hover img { transform: scale(1.05); opacity: 1; }
     .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 0.75rem 1rem; background: linear-gradient(to top, rgba(0,0,0,0.5), transparent); color: rgba(255,255,255,0.85); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; transition: opacity .3s; }
@@ -255,7 +255,7 @@
               "os-hmpg-desktop.png",
               "os-hmpg-screens.png"
             ]'>
-            <img src="os-hmpg-desktop.png" style="object-position: top;" alt="" />
+            <img src="os-hmpg-desktop.png" style="object-position: center;" alt="" />
             <div class="slide-hint"><span></span><span></span></div>
             <div class="gallery-caption">Web Experience Design</div>
           </div>
