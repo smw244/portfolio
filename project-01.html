@@ -85,6 +85,30 @@
       .project-nav { grid-template-columns: 1fr; }
       footer { flex-direction: column; gap: 0.4rem; text-align: center; padding: 1.5rem; }
     }
+
+    /* ---------- Three-column project layout ---------- */
+  .project-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
+
+  /* Details: label above its description */
+  .pd-row { margin-bottom: 2.5rem; }
+  .pd-row:last-child { margin-bottom: 0; }
+  .pd-label { display: block; font-size: 0.65rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.75rem; }
+  .pd-body p { font-size: 0.95rem; line-height: 1.75; color: #555; margin-bottom: 1.1rem; }
+  .pd-body p:last-child { margin-bottom: 0; }
+  .pd-list { list-style: none; }
+  .pd-list li { font-size: 0.95rem; line-height: 1.75; color: #555; padding-bottom: 0.6rem; }
+  .pd-list li:last-child { padding-bottom: 0; }
+
+  /* Gallery: two columns, header aligned with the first detail label */
+  .gallery-header { border-top: none; padding-top: 0; margin-bottom: 1.25rem; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  /* If the last item would sit alone in its row, let it span both columns */
+  .gallery-item:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+
+  /* Tablet and phone: details stack above the gallery */
+  @media (max-width: 1024px) {
+    .project-layout { grid-template-columns: 1fr; gap: 3rem; }
+  }
   </style>
 </head>
 <body>
@@ -112,14 +136,46 @@
     </div>
   </div>
   <div class="project-body">
-  <div class="desc-section reveal">
-    <div class="desc-label">Overview</div>
-    <div class="desc-text">
-      <p>I developed a complete visual identity for an NYC venue management company, highlighting its female-founded, playful, and exclusive character. The logo incorporates a subtle hushed-lips motif, nodding to the discretion and insider access that define the brand's venues.</p>
-      <p>The identity system was built to span logo, typography, color palette, iconography, and digital applications, designed to scale from a business card to building signage without losing integrity.</p>
+   <div class="project-layout">
+
+    <section class="pd" aria-label="Project details">
+
+  <div class="pd-row">
+    <h2 class="pd-label">Overview</h2>
+    <div class="pd-body">
+      <p>I developed a complete visual identity for an NYC venue management company, highlighting its female-founded, playful, and exclusive character. The logo's subtle hushed-lips motif nods to the discretion and insider access behind the brand's venues.</p>
+      <p>The system spans logo, typography, color, iconography, and digital applications, built to scale from a business card to building signage without losing integrity.</p>
     </div>
   </div>
-    <div class="gallery-section">
+
+  <div class="pd-row">
+    <h2 class="pd-label">Role &amp; Team</h2>
+    <div class="pd-body"><p>Art Director and Brand Designer. Created the identity and carried it through web, email, and signage.</p></div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Company</h2>
+    <div class="pd-body"><p>Hush Venues, an NYC venue management company.</p></div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Year</h2>
+    <div class="pd-body"><p>[add year]</p></div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Tools</h2>
+    <div class="pd-body"><p>[add tools]</p></div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Deliverables</h2>
+    <div class="pd-body"><p>Logo, typography system, color palette, iconography, website design, email marketing, and signage.</p></div>
+  </div>
+
+</section>
+
+       <div class="gallery-section">
       <div class="gallery-header reveal">
         <span class="gallery-label">Project Gallery</span>
         <span class="gallery-count">05 images</span>
@@ -136,6 +192,11 @@
         <div class="gallery-item"><img src="hush-bw.jpg" alt="" /><div class="gallery-caption">Signage</div></div>
       </div>
     </div>
+
+    </div>
+  </div>
+  </div>
+   
   </div>
   <div class="project-nav reveal">
     <a href="index.html" class="proj-nav-item prev">
