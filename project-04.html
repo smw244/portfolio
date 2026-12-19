@@ -18,19 +18,6 @@
       --serif: 'DM Serif Display', serif;
       --sans: 'DM Sans', sans-serif;
     }
-/* Project details: label left, content right (matches .desc-section) */
-.pd { margin-bottom: 5rem; }
-.pd-row { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem 6rem; padding-bottom: 3rem; }
-.pd-row:last-child { padding-bottom: 0; }
-.pd-label { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); padding-top: 0.4rem; }
-.pd-body p { font-size: 1rem; line-height: 1.8; color: #555; margin-bottom: 1.25rem; }
-.pd-body p:last-child { margin-bottom: 0; }
-.pd-list { list-style: none; }
-.pd-list li { font-size: 1rem; line-height: 1.8; color: #555; padding-bottom: 0.6rem; }
-.pd-list li:last-child { padding-bottom: 0; }
-@media (max-width: 768px) {
-  .pd-row { grid-template-columns: 1fr; gap: 0.75rem; padding-bottom: 2.25rem; }
-}
     html { scroll-behavior: smooth; }
     body { background: var(--white); color: var(--black); font-family: var(--sans); font-weight: 300; overflow-x: hidden; }
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 2rem 3rem; background: var(--white); border-bottom: 1px solid var(--light-gray); }
@@ -48,15 +35,28 @@
     .project-meta-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); }
     .project-meta-value { font-size: 0.85rem; font-family: var(--serif); }
     .project-body { max-width: 1200px; margin: 0 auto; padding: 5rem 3rem 0; }
-    .desc-section { display: grid; grid-template-columns: 1fr 2fr; gap: 6rem; margin-bottom: 5rem; }
-    .desc-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); padding-top: 0.4rem; }
-    .desc-text p { font-size: 1rem; line-height: 1.8; color: #555; margin-bottom: 1.25rem; }
-    .desc-text p:last-child { margin-bottom: 0; }
-    .gallery-header { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--light-gray); padding-top: 2rem; margin-bottom: 2rem; }
+
+    /* ---------- Three-column layout: details (col 1) + gallery (cols 2 and 3) ---------- */
+    .project-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; padding-bottom: 6rem; }
+
+    /* Project details: label above its description, stacked in one column */
+    .pd-row { margin-bottom: 2.5rem; }
+    .pd-row:last-child { margin-bottom: 0; }
+    .pd-label { display: block; font-size: 0.65rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.75rem; }
+    .pd-body p { font-size: 0.95rem; line-height: 1.75; color: #555; margin-bottom: 1.1rem; }
+    .pd-body p:last-child { margin-bottom: 0; }
+    .pd-list { list-style: none; }
+    .pd-list li { font-size: 0.95rem; line-height: 1.75; color: #555; padding-bottom: 0.6rem; }
+    .pd-list li:last-child { padding-bottom: 0; }
+
+    /* Gallery: two columns */
+    .gallery-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.25rem; }
     .gallery-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); }
     .gallery-count { font-family: var(--serif); font-style: italic; font-size: 0.9rem; color: var(--light-gray); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
     .gallery-item { overflow: hidden; background: var(--light-gray); position: relative; aspect-ratio: 1; cursor: zoom-in; }
+    /* If the last image would sit alone in its row, let it span both columns */
+    .gallery-item:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease, opacity .4s; opacity: 0.92; }
     .gallery-item:hover img { transform: scale(1.05); opacity: 1; }
     .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 0.75rem 1rem; background: linear-gradient(to top, rgba(0,0,0,0.5), transparent); color: rgba(255,255,255,0.85); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0; transition: opacity .3s; }
@@ -99,19 +99,20 @@
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.visible { opacity: 1; transform: none; }
     @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
+
+    /* Tablet: details stack above the gallery */
+    @media (max-width: 1024px) {
+      .project-layout { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
     @media (max-width: 768px) {
       nav { padding: 1.25rem 1.5rem; }
       .project-header { grid-template-columns: 1fr; padding: 7rem 1.5rem 2rem; gap: 1.5rem; }
       .project-body { padding: 3rem 1.5rem 0; }
-      .desc-section { grid-template-columns: 1fr; gap: 1.5rem; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .project-nav { grid-template-columns: 1fr; }
       footer { flex-direction: column; gap: 0.4rem; text-align: center; padding: 1.5rem; }
     }
-    .pd .pd-row {
-  display: grid !important;
-  grid-template-columns: minmax(140px, 240px) minmax(0, 1fr) !important;
-}
   </style>
 </head>
 <body>
@@ -141,134 +142,129 @@
   </div>
 
   <div class="project-body">
-    <div class="gallery-section">
-      <div class="gallery-header reveal">
-        <span class="gallery-label">Project Gallery</span>
-       
+    <div class="project-layout">
+
+      <!-- COLUMN 1: project details -->
+      <section class="pd" aria-label="Project details">
+
+        <div class="pd-row">
+          <h2 class="pd-label">Overview</h2>
+          <div class="pd-body">
+            <p>As Art Director at OpenSky, I led design direction across campaigns, promotional assets, and product UI, setting the brand aesthetics and visual guidelines that kept every touchpoint consistent.</p>
+            <p>I directed a brand refresh, informed by ongoing audience and trend analysis, that gave online shopping a more playful visual language: less transactional, more fun.</p>
+          </div>
+        </div>
+
+        <div class="pd-row">
+          <h2 class="pd-label">Role &amp; Team</h2>
+          <div class="pd-body">
+            <p>Art Director. Led a cross-functional creative team across design, copywriting, and photography, and mentored junior designers.</p>
+          </div>
+        </div>
+
+        <div class="pd-row">
+          <h2 class="pd-label">Company</h2>
+          <div class="pd-body">
+            <p>OpenSky, including its marketplace brands Dot &amp; Bo, Storenvy, and Gemafina.</p>
+          </div>
+        </div>
+
+        <div class="pd-row">
+          <h2 class="pd-label">Year</h2>
+          <div class="pd-body">
+            <p>2016 to 2019</p>
+          </div>
+        </div>
+
+        <div class="pd-row">
+          <h2 class="pd-label">Tools</h2>
+          <div class="pd-body">
+            <p>Adobe Creative Suite</p>
+          </div>
+        </div>
+
+        <div class="pd-row">
+          <h2 class="pd-label">Results</h2>
+          <div class="pd-body">
+            <ul class="pd-list">
+              <li>30% improvement in project delivery efficiency through streamlined workflows.</li>
+              <li>UI visual rebrand credited with improving average order value and overall sales.</li>
+              <li>Brand refresh carried across 4 marketplace brands.</li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- COLUMNS 2 + 3: gallery -->
+      <div class="gallery-section">
+        <div class="gallery-header reveal">
+          <span class="gallery-label">Project Gallery</span>
+        </div>
+        <div class="gallery-grid reveal">
+
+          <!-- Sub-slideshow: 2 slides -->
+          <div class="gallery-item"
+            data-thumb="os-brand-thumb.png"
+            data-slides='[
+              "os-brand-thumb.png",
+              "os-brand.png"
+            ]'>
+            <img src="os-brand-thumb.png" style="object-position: top;" alt="" />
+            <div class="slide-hint"><span></span><span></span></div>
+            <div class="gallery-caption">UI Brand Guidelines</div>
+          </div>
+
+          <!-- Sub-slideshow: 3 slides -->
+          <div class="gallery-item"
+            data-thumb="os-ads.png"
+            data-slides='[
+              "os-ads.png",
+              "os-social-scrns.png",
+              "yahoo-login-takeover.jpg"
+            ]'>
+            <img src="os-ads.png" style="object-position: top left;" alt="" />
+            <div class="slide-hint"><span></span><span></span></div>
+            <div class="gallery-caption">Social & Ad Marketing</div>
+          </div>
+
+          <!-- Single image -->
+          <div class="gallery-item"
+            data-thumb="os-app-scrns.jpg">
+            <img src="os-app-scrns.jpg" style="object-position: top;" alt="" />
+            <div class="gallery-caption">App Design</div>
+          </div>
+
+          <!-- Sub-slideshow: 3 slides -->
+          <div class="gallery-item"
+            data-thumb="os-marketing-email-2.gif"
+            data-slides='[
+              "os-marketing-email-2.gif",
+              "os-rebrand_anouncement-email.jpg",
+              "os-email-welcome.jpg"
+            ]'>
+            <img src="os-marketing-email-2.gif" style="object-position: top;" alt="" />
+            <div class="slide-hint"><span></span><span></span></div>
+            <div class="gallery-caption">Email Marketing Design</div>
+          </div>
+
+          <!-- Sub-slideshow: 2 slides -->
+          <div class="gallery-item"
+            data-thumb="os-hmpg-desktop.png"
+            data-slides='[
+              "os-hmpg-desktop.png",
+              "os-hmpg-screens.png"
+            ]'>
+            <img src="os-hmpg-desktop.png" style="object-position: top;" alt="" />
+            <div class="slide-hint"><span></span><span></span></div>
+            <div class="gallery-caption">Web Experience Design</div>
+          </div>
+
+        </div>
       </div>
-      <div class="gallery-grid reveal">
 
-<!-- Sub-slideshow: 2 slides -->
-        <div class="gallery-item"
-          data-thumb="os-brand-thumb.png"
-          data-slides='[
-            "os-brand-thumb.png",
-            "os-brand.png"
-          ]'>
-          <img src="os-brand-thumb.png" style="object-position: top;" alt="" />
-          <div class="slide-hint"><span></span><span></span></div>
-          <div class="gallery-caption">UI Brand Guidelines</div>
-        </div>
-
-
- <!-- Sub-slideshow: 3 slides -->
-        <div class="gallery-item"
-          data-thumb="os-ads.png"
-          data-slides='[
-            "os-ads.png",
-            "os-social-scrns.png",
-            "yahoo-login-takeover.jpg"
-          ]'>
-          <img src="os-ads.png" style="object-position: top left;" alt="" />
-          <div class="slide-hint"><span></span><span></span></div>
-          <div class="gallery-caption">Social & Ad Marketing</div>
-        </div>
-      
-
-        <!-- Single image -->
-        <div class="gallery-item"
-          data-thumb="os-app-scrns.jpg">
-          <img src="os-app-scrns.jpg" style="object-position: top;" alt="" />
-          <div class="gallery-caption">App Design</div>
-        </div>
-
-
-
-        <!-- Sub-slideshow: 3 slides -->
-        <div class="gallery-item"
-          data-thumb="os-marketing-email-2.gif"
-          data-slides='[
-            "os-marketing-email-2.gif",
-            "os-rebrand_anouncement-email.jpg",
-            "os-email-welcome.jpg"
-          ]'>
-          <img src="os-marketing-email-2.gif" style="object-position: top;" alt="" />
-          <div class="slide-hint"><span></span><span></span></div>
-          <div class="gallery-caption">Email Marketing Design</div>
-        </div>
-
-        <!-- Sub-slideshow: 2 slides -->
-        <div class="gallery-item"
-          data-thumb="os-hmpg-desktop.png"
-          data-slides='[
-            "os-hmpg-desktop.png",
-            "os-hmpg-screens.png"
-          ]'>
-          <img src="os-hmpg-desktop.png" style="object-position: top;" alt="" />
-          <div class="slide-hint"><span></span><span></span></div>
-          <div class="gallery-caption">Web Experience Design</div>
-        </div>
-
-
-      </div>
-    </div>
-<section class="pd" aria-label="Project details">
-
-  <div class="pd-row">
-    <h2 class="pd-label">Overview</h2>
-    <div class="pd-body">
-      <p>As Art Director at OpenSky, I led design direction across marketing campaigns, promotional assets, and product UI. I established brand aesthetics and visual guidelines that carried consistently across every touchpoint, from the shopping experience itself to the campaigns that drove people to it.</p>
-      <p>I directed a brand refresh initiative end-to-end, translating a more playful, engaging visual language into measurable gains in sales and customer engagement. I managed cross-functional teams spanning design, copywriting, and photography to keep every asset on-brand, while streamlining workflows and communication processes.</p>
-      <p>I conducted ongoing trend and audience analysis to inform creative direction throughout, ensuring campaigns stayed aligned with what resonated, and that online shopping felt less transactional, more fun.</p>
     </div>
   </div>
-
-  <div class="pd-row">
-    <h2 class="pd-label">Role &amp; Team</h2>
-    <div class="pd-body">
-      <p>Art Director. Led a cross-functional creative team across design, copywriting, and photography, and mentored junior designers.</p>
-    </div>
-  </div>
-
-  <div class="pd-row">
-    <h2 class="pd-label">Company</h2>
-    <div class="pd-body">
-      <p>OpenSky, including its marketplace brands Dot &amp; Bo, Storenvy, and Gemafina.</p>
-    </div>
-  </div>
-
-  <div class="pd-row">
-    <h2 class="pd-label">Year</h2>
-    <div class="pd-body">
-      <p>2016 to 2019</p>
-    </div>
-  </div>
-
-  <div class="pd-row">
-    <h2 class="pd-label">Tools</h2>
-    <div class="pd-body">
-      <p>Adobe Creative Suite</p>
-    </div>
-  </div>
-
-  <div class="pd-row">
-    <h2 class="pd-label">Results</h2>
-    <div class="pd-body">
-      <ul class="pd-list">
-        <li>30% improvement in project delivery efficiency through streamlined workflows and communication.</li>
-        <li>UI visual rebrand credited with improving average order value and overall sales.</li>
-        <li>Brand refresh carried across 4 marketplace brands.</li>
-      </ul>
-    </div>
-  </div>
-
-</section>
-    
-
-  </div>
-
-
-
 
   <footer>
     <span>&#169; 2026 Suzanne Wright</span>
