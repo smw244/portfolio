@@ -96,6 +96,30 @@
       .project-nav { grid-template-columns: 1fr; }
       footer { flex-direction: column; gap: 0.4rem; text-align: center; padding: 1.5rem; }
     }
+
+    /* ---------- Three-column project layout ---------- */
+  .project-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
+
+  /* Details: label above its description */
+  .pd-row { margin-bottom: 2.5rem; }
+  .pd-row:last-child { margin-bottom: 0; }
+  .pd-label { display: block; font-size: 0.65rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.75rem; }
+  .pd-body p { font-size: 0.95rem; line-height: 1.75; color: #555; margin-bottom: 1.1rem; }
+  .pd-body p:last-child { margin-bottom: 0; }
+  .pd-list { list-style: none; }
+  .pd-list li { font-size: 0.95rem; line-height: 1.75; color: #555; padding-bottom: 0.6rem; }
+  .pd-list li:last-child { padding-bottom: 0; }
+
+  /* Gallery: two columns, header aligned with the first detail label */
+  .gallery-header { border-top: none; padding-top: 0; margin-bottom: 1.25rem; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  /* If the last item would sit alone in its row, let it span both columns */
+  .gallery-item:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+
+  /* Tablet and phone: details stack above the gallery */
+  @media (max-width: 1024px) {
+    .project-layout { grid-template-columns: 1fr; gap: 3rem; }
+  }
   </style>
 </head>
 <body>
@@ -124,18 +148,46 @@
     </div>
   </div>
 
-  <div class="project-body">
-    <div class="desc-section reveal">
-      <div class="desc-label">Overview</div>
-      <div class="desc-text">
-       <p>As Creative Director at Sparks, I directed the design of a custom website for Salesforce's yearly flagship event. The brief called for an engaging, dynamic web experience for attendees to navigate before and during the event.</p>
-    <p>I wove Salesforce's existing brand guidelines throughout the design. Nature-inspired themes and mascots carried through, with signature purple tones threaded in as a subtle nod to their retail division. The result balanced brand familiarity with something built specifically for the occasion.</p>
-    <p>Working closely with our in-house motion designer, I layered in immersive animations and dynamic backgrounds to bring the site to life. What started as a standard event page became something attendees would actually want to explore.</p>
+    <div class="project-body">
+    <div class="project-layout">
+
+      <section class="pd" aria-label="Project details">
+        <div class="pd-row">
+    <h2 class="pd-label">Overview</h2>
+    <div class="pd-body">
+      <p>As Creative Director at Sparks, I directed the design of a custom website for Salesforce's yearly flagship event, giving attendees an engaging, dynamic experience to navigate before and during the event.</p>
+      <p>I wove in Salesforce's brand guidelines, with nature-inspired themes, mascots, and signature purple tones, then worked with our in-house motion designer to layer in immersive animation and dynamic backgrounds.</p>
+    </div>
   </div>
 
-    </div>
+  <div class="pd-row">
+    <h2 class="pd-label">Role &amp; Team</h2>
+    <div class="pd-body"><p>Creative Director at Sparks. Directed the site's design, working closely with an in-house motion designer.</p></div>
+  </div>
 
-    <div class="gallery-section">
+  <div class="pd-row">
+    <h2 class="pd-label">Company</h2>
+    <div class="pd-body"><p>Salesforce, through Sparks.</p></div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Year</h2>
+    <div class="pd-body"><p>[add year]</p></div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Tools</h2>
+    <div class="pd-body"><p>[add tools]</p></div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Deliverables</h2>
+    <div class="pd-body"><p>Process wireframes, desktop and mobile website design, motion design, and a Customer 360 dashboard mockup.</p></div>
+  </div>
+
+      </section>
+
+      <div class="gallery-section">
       <div class="gallery-header reveal">
         <span class="gallery-label">Project Gallery</span>
         <span class="gallery-count">07 items</span>
@@ -199,7 +251,12 @@
 
       </div>
     </div>
+
+    </div>
   </div>
+
+   
+  
 
   <div class="project-nav reveal">
     <a href="project-02.html" class="proj-nav-item prev">
