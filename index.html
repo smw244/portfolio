@@ -621,6 +621,38 @@ nav {
     .proof-quotes { grid-template-columns: 1fr; gap: 20px; }
     .proof-quote { padding: 28px 24px; }
   }
+
+  /* Cut long quotes off with an ellipsis after 5 lines */
+.proof-quote blockquote p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+/* Show the full quote when expanded */
+.proof-quote.is-open blockquote p {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+.proof-more {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0 0 4px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--proof-text);
+  border-bottom: 1px solid var(--proof-text);
+  cursor: pointer;
+}
+
+.proof-more:hover { opacity: 0.6; }
 </style>
 
 <section class="proof-section" id="proof" aria-labelledby="proof-worked-with">
@@ -728,5 +760,29 @@ nav {
     }, { threshold: 0.1 });
     reveals.forEach(el => obs.observe(el));
   </script>
+
+
+<script>
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.proof-quote').forEach(card => {
+      const p = card.querySelector('blockquote p');
+      if (p.scrollHeight <= p.clientHeight + 1) return; // short quote, no button needed
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'proof-more';
+      btn.textContent = 'Read more';
+      btn.setAttribute('aria-expanded', 'false');
+
+      btn.addEventListener('click', () => {
+        const open = card.classList.toggle('is-open');
+        btn.textContent = open ? 'Show less' : 'Read more';
+        btn.setAttribute('aria-expanded', open);
+      });
+
+      card.querySelector('blockquote').after(btn);
+    });
+  });
+</script>
 </body>
 </html>
