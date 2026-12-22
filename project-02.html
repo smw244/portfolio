@@ -140,6 +140,30 @@
       .project-nav { grid-template-columns: 1fr; }
       footer { flex-direction: column; gap: 0.4rem; text-align: center; padding: 1.5rem; }
     }
+
+     /* ---------- Three-column project layout ---------- */
+  .project-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; align-items: start; }
+
+  /* Details: label above its description */
+  .pd-row { margin-bottom: 2.5rem; }
+  .pd-row:last-child { margin-bottom: 0; }
+  .pd-label { display: block; font-size: 0.65rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 0.75rem; }
+  .pd-body p { font-size: 0.95rem; line-height: 1.75; color: #555; margin-bottom: 1.1rem; }
+  .pd-body p:last-child { margin-bottom: 0; }
+  .pd-list { list-style: none; }
+  .pd-list li { font-size: 0.95rem; line-height: 1.75; color: #555; padding-bottom: 0.6rem; }
+  .pd-list li:last-child { padding-bottom: 0; }
+
+  /* Gallery: two columns, header aligned with the first detail label */
+  .gallery-header { border-top: none; padding-top: 0; margin-bottom: 1.25rem; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  /* If the last item would sit alone in its row, let it span both columns */
+  .gallery-item:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+
+  /* Tablet and phone: details stack above the gallery */
+  @media (max-width: 1024px) {
+    .project-layout { grid-template-columns: 1fr; gap: 3rem; }
+  }
   </style>
 </head>
 <body>
@@ -169,13 +193,54 @@
   </div>
 
 <div class="project-body">
-<div class="desc-section reveal">
-  <div class="desc-label">Overview</div>
-  <div class="desc-text">
-    <p>For CaterCow, I developed and implemented a brand identity from the ground up, introducing subtle cow-inspired graphic elements to create a distinctive, memorable presence. This visual language carried consistently across every marketing touchpoint, from the website and ads to emails, marketing pages, and company merchandise.</p>
-    <p>I coordinated closely with stakeholders to translate business objectives into creative strategy, building a clean, approachable aesthetic that reinforced brand recognition at every turn while keeping a cohesive look and feel across every channel.</p>
+    <div class="project-layout">
+
+      <section class="pd" aria-label="Project details">
+<div class="pd-row">
+    <h2 class="pd-label">Overview</h2>
+    <div class="pd-body">
+      <p>For CaterCow, I developed a brand identity from the ground up, introducing subtle cow-inspired graphic elements to create a distinctive, memorable presence.</p>
+      <p>That visual language carried consistently across the website, ads, emails, marketing pages, and company merchandise, translating business goals into one clean, approachable look.</p>
+    </div>
   </div>
-</div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Role &amp; Team</h2>
+    <div class="pd-body"><p>Brand Creative Lead (previously Brand &amp; Product Designer). Defined the brand foundation and led creative execution across customer touchpoints.</p></div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Company</h2>
+    <div class="pd-body"><p>CaterCow</p></div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Year</h2>
+    <div class="pd-body"><p>2019 to 2021</p></div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Tools</h2>
+    <div class="pd-body"><p>[add tools]</p></div>
+  </div>
+
+  <div class="pd-row">
+    <h2 class="pd-label">Results</h2>
+    <div class="pd-body">
+      <ul class="pd-list">
+        <li>Contributed to a 25% increase in customer engagement through brand-aligned campaigns.</li>
+        <li>One brand system applied across the website, ads, email, marketing pages, and merchandise.</li>
+      </ul>
+    </div>
+  </div>      
+</section>
+
+      <div class="gallery-section">
+         ...your existing gallery code, unchanged...
+      </div>
+
+    </div>
+  </div>
   
 
     <div class="gallery-section">
