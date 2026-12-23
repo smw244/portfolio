@@ -410,6 +410,37 @@ nav {
   }
 }
 
+.proof-dots {
+  background: none;
+  border: none;
+  margin: 0;
+  padding: 0 4px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.proof-dots:hover { opacity: 0.6; }
+
+.proof-less {
+  background: none;
+  border: none;
+  margin-left: 0.6em;
+  padding: 0;
+  font-family: var(--proof-sans);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--proof-muted);
+  cursor: pointer;
+}
+
+.proof-less:hover { color: var(--proof-text); }
+
+/* Keeps the hidden attribute working on the new buttons */
+.proof-dots[hidden],
+.proof-less[hidden],
+.proof-rest[hidden] { display: none; }
 
   </style>
 </head>
@@ -578,7 +609,6 @@ nav {
     line-height: 1.5;
   }
 
-  .proof-quote blockquote p { margin: 0; }
 
   .proof-person {
     font-size: 14px;
@@ -632,11 +662,7 @@ nav {
 }
 
 /* Show the full quote when expanded */
-.proof-quote.is-open blockquote p {
-  display: block;
-  -webkit-line-clamp: unset;
-  line-clamp: unset;
-}
+
 
 .proof-more {
   align-self: flex-start;
@@ -650,9 +676,6 @@ nav {
   cursor: pointer;
 }
 
-.proof-more:hover { opacity: 0.6; }
-
-.proof-more:hover { opacity: 0.6; }
 </style>
 
 <section class="proof-section" id="proof" aria-labelledby="proof-worked-with">
@@ -762,26 +785,56 @@ nav {
   </script>
 
 <script>
-  window.addEventListener('load', () => {
-    document.querySelectorAll('.proof-quote').forEach(card => {
-      const p = card.querySelector('blockquote p');
-      if (p.scrollHeight <= p.clientHeight + 1) return; // short quote, no button needed
+  document.addEventListener('DOMContentLoaded', () => {
+    const LIMIT = 200; // characters shown before the dots
 
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'proof-more';
-      btn.textContent = '+';                                   // was 'Read more'
-      btn.setAttribute('aria-label', 'Expand quote');
-      btn.setAttribute('aria-expanded', 'false');
+    document.querySelectorAll('.proof-quote blockquote p').forEach(p => {
+      const text = p.textContent.trim();
+      if (text.length <= LIMIT) return; // short quote, leave as is
 
-      btn.addEventListener('click', () => {
-        const open = card.classList.toggle('is-open');
-        btn.textContent = open ? '\u2212' : '+';               // was 'Show less' / 'Read more'
-        btn.setAttribute('aria-label', open ? 'Collapse quote' : 'Expand quote');
-        btn.setAttribute('aria-expanded', open);
+      // Cut at the last full word before the limit
+      const cut = text.lastIndexOf(' ', LIMIT);
+      const head = text.slice(0, cut).replace(/[,;:\s]+$/, '');
+      const tail = text.slice(head.length);
+
+      const headEl = document.createElement('span');
+      headEl.textContent = head;
+
+      const dots = document.createElement('button');
+      dots.type = 'button';
+      dots.className = 'proof-dots';
+      dots.textContent = '\u2026';
+      dots.setAttribute('aria-label', 'Show full quote');
+      dots.setAttribute('aria-expanded', 'false');
+
+      const rest = document.createElement('span');
+      rest.className = 'proof-rest';
+      rest.textContent = tail;
+      rest.hidden = true;
+
+      const less = document.createElement('button');
+      less.type = 'button';
+      less.className = 'proof-less';
+      less.textContent = 'show less';
+      less.hidden = true;
+
+      dots.addEventListener('click', () => {
+        rest.hidden = false;
+        less.hidden = false;
+        dots.hidden = true;
+        dots.setAttribute('aria-expanded', 'true');
       });
 
-      card.querySelector('blockquote').after(btn);
+      less.addEventListener('click', () => {
+        rest.hidden = true;
+        less.hidden = true;
+        dots.hidden = false;
+        dots.setAttribute('aria-expanded', 'false');
+        dots.focus();
+      });
+
+      p.textContent = '';
+      p.append(headEl, dots, rest, less);
     });
   });
 </script>
