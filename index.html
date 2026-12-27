@@ -10,7 +10,8 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+ <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet" />
+ <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -442,6 +443,17 @@ nav {
 .proof-less[hidden],
 .proof-rest[hidden] { display: none; }
 
+.hero-title {
+  font-family: "Inter Tight", "DM Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: clamp(2.6rem, 5.2vw, 4.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--black, #0a0a0a);
+}
+
+.hero-title span { display: block; }
   </style>
 </head>
 <body>
@@ -460,7 +472,11 @@ nav {
   
   <!-- LEFT: Hero -->
   <section class="hero-section reveal">
-    <h1 class="hero-title">Brand, Marketing<br /><em> & Art Direction</em> </h1>
+   <h1 class="hero-title">
+  <span>Brand Design</span>
+  <span>Marketing Design</span>
+  <span>Art &amp; Creative Direction</span>
+</h1>
 <p class="hero-desc">I'm a multidisciplinary designer and art director specializing in brand identity, integrated marketing, and digital experiences. I bring creative concepts to life through thoughtful visual systems, compelling campaigns, and cohesive design across every touchpoint.</p>    <a href="#projects" class="hero-cta">
       View Work
       <span></span>
